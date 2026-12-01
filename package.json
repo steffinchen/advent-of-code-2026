@@ -1,0 +1,21 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Advent of Code 2026",
+  "author": "steffinchen",
+  "license": "ISC",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "lodash": "4.18.1"
+  },
+  "devDependencies": {
+    "@types/lodash": "4.17.28",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
