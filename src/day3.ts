@@ -47,46 +47,29 @@ export class Day3 implements Day {
           continue;
         }
 
-        //check all potential squares (len = 1, len = 2, ...)
-        //if current square is tree and coors = x,y, then 
-        //for a square, coords x,y+len ; x+len,y ; x+len,y+len all need to be trees
-        //so for, so easy
-
-        //now, also check rotated squares
-        //manhattan distance??
-        //top-left: x+len,y+off ; bottom-right: x-off,y+len ; bottom left: x+len-off,y+len
-
-        console.log(`checking all with y=${y}, x=${x}`);
-
         for (let len = 1; len < max; len++) {
-
           for (let off = 0; off < len; off++) {
+            const topRightY = y + off;
+            const topRightX = x + len - off;
+            const bottomRightY = y + len;
+            const bottomRightX = x + len - (2 * off);
+            const bottomLeftY = y + len - off;
+            const bottomLeftX = x - off;
 
-            // if (off == 1 && len == 4) {
-            //   console.log(`y=${y}, x=${x}, `) //0, 1
-            //   console.log(`topRight = input[${y + off}][${x + len - off}];`); //1, 4
-            //   console.log(`bottomRight = input[${y + len}][${x + len - (2 * off)}];`); //4, 3
-            //   console.log(`bottomLeft = input[${y + len - off}][${x - off}]`); // 3, 0
-            // }
+            const allCoors = [topRightX, topRightY, bottomRightY, bottomRightX, bottomLeftY, bottomLeftX];
 
-            try {
-              const topRight = input[y + off][x + len - off];
-              const bottomRight = input[y + len][x + len - (2 * off)];
-              const bottomLeft = input[y + len - off][x - off];
-              if (topRight == "#" && bottomRight == "#" && bottomLeft == "#") {
-                // console.log(`found square:`);
-                // console.log(` y=${y}, x=${x}, `)
-                // console.log(` topRight = input[${y + off}][${x + len - off}];`);
-                // console.log(` bottomRight = input[${y + len}][${x + len - (2 * off)}];`);
-                // console.log(` bottomLeft = input[${y + len - off}][${x - off}]`);
-                count++;
-              }
-            } catch (err) {
-              //console.log(err);
+            if (allCoors.some(it => it < 0 || it >= max)) {
+              continue;
+            }
+
+            const topRight = input[topRightY][topRightX];
+            const bottomRight = input[bottomRightY][bottomRightX];
+            const bottomLeft = input[bottomLeftY][bottomLeftX];
+            if (topRight == "#" && bottomRight == "#" && bottomLeft == "#") {
+              count++;
             }
           }
         }
-
       }
     }
     return count;
