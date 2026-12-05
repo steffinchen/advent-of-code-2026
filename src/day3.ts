@@ -47,8 +47,9 @@ export class Day3 implements Day {
           continue;
         }
 
-        for (let len = 1; len < max; len++) {
+        for (let len = 1; len < Math.max(max - x, max - y); len++) {
           for (let off = 0; off < len; off++) {
+
             const topRightY = y + off;
             const topRightX = x + len - off;
             const bottomRightY = y + len;
